@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="si">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071b3a">
+<title>BS King | A/L Business Studies</title>
+<style>
+:root{--navy:#071b3a;--blue:#124582;--gold:#f4c75e;--ink:#18263d;--muted:#68758a;--paper:#f3f6fb;--white:#fff;--line:#e8edf5}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);font-family:system-ui,-apple-system,"Noto Sans Sinhala",sans-serif;color:var(--ink)}
+header{background:linear-gradient(135deg,#06152f,#10417e);color:white;padding:20px 16px 25px;border-radius:0 0 25px 25px}
+.top,.hero,main{max-width:980px;margin-left:auto;margin-right:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:10px}.crown{width:45px;height:45px;border:2px solid var(--gold);border-radius:14px;display:grid;place-items:center;color:var(--gold);font-size:24px}
+h1{font-size:22px;margin:0;letter-spacing:.6px}.sub{font-size:11px;color:#d4e1f5;margin-top:3px}.lang{border:1px solid #7894bb;background:#ffffff12;color:white;border-radius:20px;padding:8px 11px;font-weight:700}
+.hero{margin-top:22px}.eyebrow{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:1.3px}.hero h2{font-size:25px;line-height:1.35;margin:7px 0}.hero p{color:#d4e1f5;margin:0;font-size:13px}
+main{padding:16px 15px 40px}.nav{display:flex;gap:8px;overflow:auto;padding:4px 0 12px}.nav button{white-space:nowrap;border:1px solid var(--line);background:white;color:var(--blue);padding:9px 13px;border-radius:22px;font-weight:700}.nav button.active{background:var(--blue);color:white;border-color:var(--blue)}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:16px 0 11px}.section-title h3{margin:0;font-size:18px}.section-title small{color:var(--muted)}
+.grades{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grade{border:1px solid var(--line);border-radius:16px;padding:14px;text-align:left;background:white;cursor:pointer;color:var(--ink)}.grade.active{outline:2px solid var(--gold);background:#fffaf0}.grade b{display:block;font-size:17px;color:var(--blue)}.grade span{font-size:11px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.tile{background:white;border:1px solid var(--line);border-radius:15px;padding:14px;min-height:108px}.ico{font-size:23px}.tile b{display:block;margin-top:7px}.tile small{color:var(--muted);font-size:11px}
+.panel{background:white;border:1px solid var(--line);border-radius:17px;padding:16px;margin-top:13px}.panel h3{margin:0 0 10px;font-size:17px}.lesson{padding:12px 0;border-top:1px solid var(--line);cursor:pointer}.lesson:first-of-type{border-top:0}.lesson b{display:block}.lesson small{color:var(--muted)}
+.primary,.secondary{border:0;border-radius:11px;padding:10px 14px;font-weight:700;cursor:pointer}.primary{background:var(--blue);color:white}.secondary{background:#edf3fb;color:var(--blue)}.answer{display:block;width:100%;text-align:left;margin:8px 0;background:white;border:1px solid var(--line);border-radius:11px;padding:12px;cursor:pointer}.answer.correct{border-color:#24965b;background:#edfff4}.answer.wrong{border-color:#d45a5a;background:#fff1f1}.muted{color:var(--muted);font-size:12px}.hidden{display:none!important}.tag{display:inline-block;background:#fff3cf;color:#775600;border-radius:20px;padding:4px 9px;font-size:11px;font-weight:700}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
+@media(min-width:700px){.hero h2{font-size:33px}.grid{grid-template-columns:repeat(4,1fr)}main{padding-top:20px}}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="brand"><div class="crown">♛</div><div><h1>BS KING</h1><div class="sub">A/L BUSINESS STUDIES • SRI LANKA</div></div></div><button class="lang" id="langBtn" onclick="toggleLang()">සිංහල / EN</button></div>
+<div class="hero"><div class="eyebrow">LEARN • PRACTICE • ACHIEVE</div><h2 id="heroTitle">ව්‍යාපාර අධ්‍යයනය ජයගන්න ඔබේ ඩිජිටල් සහකරු</h2><p id="heroText">Grade 12 සහ Grade 13 සඳහා පාඩම්, කෙටි සටහන් සහ ප්‍රශ්න පුහුණුව එකම තැනකින්.</p></div></header>
+<main>
+<div class="nav"><button class="active" data-page="home" onclick="showPage('home',this)">Home</button><button data-page="lessons" onclick="showPage('lessons',this)">Lessons</button><button data-page="notes" onclick="showPage('notes',this)">Short Notes</button><button data-page="quiz" onclick="showPage('quiz',this)">MCQ Quiz</button><button data-page="papers" onclick="showPage('papers',this)">Past Papers</button></div>
+<section id="home">
+<div class="section-title"><h3 id="gradeTitle">ඔබේ පන්තිය තෝරන්න</h3><small>A/L</small></div>
+<div class="grades"><button class="grade active" id="g12" onclick="chooseGrade(12)"><b>Grade 12</b><span>ව්‍යාපාර අධ්‍යයනය – 12 ශ්‍රේණිය</span></button><button class="grade" id="g13" onclick="chooseGrade(13)"><b>Grade 13</b><span>ව්‍යාපාර අධ්‍යයනය – 13 ශ්‍රේණිය</span></button></div>
+<div class="section-title"><h3 id="learnTitle">ඉගෙනුම් අංශ</h3><small>Choose a section</small></div>
+<div class="grid">
+<div class="tile" onclick="showPage('lessons')"><div class="ico">📚</div><b>පාඩම් / Lessons</b><small>විෂය කරුණු</small></div>
+<div class="tile" onclick="showPage('notes')"><div class="ico">📝</div><b>කෙටි සටහන් / Notes</b><small>වැදගත් කරුණු</small></div>
+<div class="tile" onclick="showPage('quiz')"><div class="ico">❓</div><b>MCQ පුහුණුව</b><small>ලකුණු සමඟ පුහුණුව</small></div>
+<div class="tile" onclick="showPage('papers')"><div class="ico">📄</div><b>Past Papers</b><small>විභාග සූදානම</small></div>
+</div>
+<div class="panel"><h3>✨ Welcome to BS King</h3><p class="muted">ඔබේ A/L Business Studies ඉගෙනුම් ගමන අදම ආරම්භ කරන්න. Select a section above to explore.</p><span class="tag">Sinhala + English</span></div>
+</section>
+<section id="lessons" class="hidden"><div class="panel"><h3>📚 Grade <span id="lessonGrade">12</span> Lessons</h3><div id="lessonList"></div></div><div id="lessonDetail" class="panel hidden"></div></section>
+<section id="notes" class="hidden"><div class="panel"><h3>📝 Short Notes / කෙටි සටහන්</h3><h4>ව්‍යාපාරය යනු කුමක්ද? / What is a business?</h4><p>මිනිස් අවශ්‍යතා හා වුවමනා සපුරාලීම සඳහා භාණ්ඩ හා සේවා නිෂ්පාදනය කිරීම හෝ සැපයීම ව්‍යාපාරයකි.</p><p class="muted">A business is an organized activity that provides goods or services to satisfy human needs and wants.</p><h4>ව්‍යාපාරයේ මූලික අරමුණු / Main objectives</h4><ul><li>ලාභ ඉපයීම / Earning profit</li><li>පාරිභෝගික අවශ්‍යතා සපුරාලීම / Satisfying customer needs</li><li>ව්‍යාපාරයේ අඛණ්ඩ පැවැත්ම / Business continuity</li></ul><p class="muted">මෙය ආරම්භක නියැදි සටහනකි. විෂය නිර්දේශයට ගැළපෙන සම්පූර්ණ සටහන් පසුව එක් කළ යුතුය.</p></div></section>
+<section id="quiz" class="hidden"><div class="panel"><h3>❓ MCQ Practice</h3><p class="muted">Sample question • නියැදි ප්‍රශ්නය</p><div id="question">ව්‍යාපාරයක ප්‍රධාන ආර්ථික අරමුණ කුමක්ද?</div><div id="answers"></div><div id="feedback" class="muted" aria-live="polite"></div><button class="primary" onclick="nextQuestion()">Next Question / ඊළඟ ප්‍රශ්නය</button><p class="muted" id="score">Score: 0</p></div></section>
+<section id="papers" class="hidden"><div class="panel"><h3>📄 Past Papers</h3><p>පසුගිය විභාග ප්‍රශ්න පත්‍ර මෙහි එකතු කළ හැකියි.</p><p class="muted">Past paper PDFs have not been uploaded yet. Only use papers you have permission to share.</p><span class="tag">Coming soon</span></div></section>
+<footer>© 2026 BS King • A/L Business Studies Learning Hub</footer>
+</main>
+<script>
+let grade=12,english=false,qi=0,score=0,answered=false;
+const lessons={12:[["පාඩම 01 – ව්‍යාපාර පදනම හා සංකල්ප","Business Foundations and Concepts","ව්‍යාපාරය, අවශ්‍යතා හා වුවමනා, භාණ්ඩ හා සේවා, ව්‍යාපාරයේ අරමුණු සහ ගති ලක්ෂණ.","Business, needs and wants, goods and services, objectives and characteristics of business."],["පාඩම 02 – ව්‍යාපාර පරිසරය","Business Environment","ව්‍යාපාරයකට බලපාන අභ්‍යන්තර හා බාහිර සාධක.","Internal and external factors affecting a business."],["පාඩම 03 – ව්‍යාපාර සංවිධාන","Business Organizations","ව්‍යාපාර සංවිධාන වර්ග හා ඒවායේ ලක්ෂණ.","Types of business organizations and their features."]],13:[["Grade 13 – පාඩම් අන්තර්ගතය","Grade 13 – Lesson content","Grade 13 පාඩම් සඳහා නිවැරදි විෂය නිර්දේශ අන්තර්ගතය එක් කිරීමට නියමිතයි.","Grade 13 syllabus-aligned content will be added."],["විභාග සූදානම","Exam Preparation","පුනරීක්ෂණය සහ විභාග පුහුණුව.","Revision and exam practice."]]};
+const qs=[{q:"ව්‍යාපාරයක ප්‍රධාන ආර්ථික අරමුණ කුමක්ද?",a:["ලාභ ඉපයීම","නිවාඩු ලබාදීම","බදු අය කිරීම","නීති සම්පාදනය"],c:0,e:"ව්‍යාපාරයක සාමාන්‍ය ආර්ථික අරමුණක් වන්නේ ලාභ ඉපයීමයි."},{q:"Which of these is an example of a service?",a:["A book","A haircut","A chair","A pencil"],c:1,e:"A haircut is an intangible service provided to a customer."},{q:"මිනිස් අවශ්‍යතා සපුරාලීමට භාවිත කරන දේ හඳුන්වන්නේ?",a:["සම්පත්","භාණ්ඩ හා සේවා","බදු","ප්‍රාග්ධනය පමණක්"],c:1,e:"භාණ්ඩ හා සේවා මගින් අවශ්‍යතා හා වුවමනා සපුරාලයි."}];
+function showPage(p,btn){document.querySelectorAll('main>section').forEach(s=>s.classList.add('hidden'));document.getElementById(p).classList.remove('hidden');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));if(p==='lessons')renderLessons();if(p==='quiz')renderQuestion();window.scrollTo({top:0,behavior:'smooth'})}
+function chooseGrade(n){grade=n;document.getElementById('g12').classList.toggle('active',n===12);document.getElementById('g13').classList.toggle('active',n===13);document.getElementById('lessonGrade').textContent=n;renderLessons()}
+function renderLessons(){document.getElementById('lessonList').innerHTML=lessons[grade].map((l,i)=>`<div class="lesson" onclick="openLesson(${i})"><b>${l[0]}</b><small>${l[1]}</small></div>`).join('')}
+function openLesson(i){let l=lessons[grade][i],d=document.getElementById('lessonDetail');d.classList.remove('hidden');d.innerHTML=`<h3>${l[0]}</h3><p>${l[2]}</p><p class="muted">${l[3]}</p><span class="tag">Sample lesson outline</span>`}
+function renderQuestion(){let q=qs[qi];document.getElementById('question').textContent=q.q;document.getElementById('answers').innerHTML=q.a.map((a,i)=>`<button class="answer" onclick="checkAnswer(${i})">${String.fromCharCode(65+i)}. ${a}</button>`).join('');document.getElementById('feedback').textContent='';document.getElementById('score').textContent='Score: '+score;answered=false}
+function checkAnswer(i){if(answered)return;answered=true;let q=qs[qi],buttons=document.querySelectorAll('.answer');buttons[q.c].classList.add('correct');if(i===q.c){score++;document.getElementById('feedback').textContent='Correct! '+q.e}else{buttons[i].classList.add('wrong');document.getElementById('feedback').textContent='Not quite. '+q.e}document.getElementById('score').textContent='Score: '+score}
+function nextQuestion(){qi=(qi+1)%qs.length;renderQuestion()}
+function toggleLang(){english=!english;document.getElementById('heroTitle').textContent=english?'Your digital partner for A/L Business Studies':'ව්‍යාපාර අධ්‍යයනය ජයගන්න ඔබේ ඩිජිටල් සහකරු';document.getElementById('heroText').textContent=english?'Lessons, short notes and practice for Grade 12 and Grade 13 in one place.':'Grade 12 සහ Grade 13 සඳහා පාඩම්, කෙටි සටහන් සහ ප්‍රශ්න පුහුණුව එකම තැනකින්.';document.getElementById('gradeTitle').textContent=english?'Choose your grade':'ඔබේ පන්තිය තෝරන්න';}
+renderLessons();renderQuestion();
+</script></body></html>
